@@ -4,6 +4,8 @@ import re
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from monitoring import instrument
+
 RULES = {"bug": r"crash|error|fail|broken", "docs": r"docs|readme|typo", "feature": r"add|support|feature"}
 app = FastAPI(title="TriageBot")
 
@@ -25,3 +27,5 @@ def triage(r: Request) -> dict:
     mine = words(r.issue)
     dups = [o.title for o in r.existing if len(mine & words(o)) / max(len(mine | words(o)), 1) >= 0.5]
     return {"labels": labels or ["needs-triage"], "duplicates": dups}
+
+instrument(app)

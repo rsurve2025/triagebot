@@ -11,3 +11,11 @@ Try: POST /triage with an issue title.
 
 ## Not built yet
 Models, MCP server, GitHub access, sandbox, code fixing, draft PRs.
+
+## Also included
+`python mcp_server.py` runs MCP tools against a fake GitHub (in memory). This replaces the MCP item above; real GitHub access is still missing.
+
+## Monitoring and docs
+`/metrics` is scraped by Prometheus (`docker compose up`, port 9090). Grafana, tracing and alert delivery are not set up.
+Eval: `PYTHONPATH=. python evals/run.py`.
+See `docs/decisions.md` and `docs/spikes.md`.

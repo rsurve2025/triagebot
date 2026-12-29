@@ -3,3 +3,5 @@ uvicorn
 pytest
 httpx
 ruff
+mcp<2
+prometheus-client

@@ -1,0 +1,9 @@
+groups:
+  - name: app
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 10m
+      - alert: AppDown
+        expr: up == 0
+        for: 2m
